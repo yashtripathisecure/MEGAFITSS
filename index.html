@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MEGA FITS – Train. Track. Triumph.</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0a;--card:#141414;--line:#2a2412;--gold:#d4af37;--gold2:#f5d77a;--text:#f3ead2;--muted:#a79f87;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;line-height:1.5;overflow-x:hidden}
+h1,h2,h3,.logo{font-family:"Bebas Neue",Impact,"Arial Narrow",sans-serif;letter-spacing:2px;margin:0;font-weight:400}
+.gold{background:linear-gradient(90deg,var(--gold),var(--gold2),var(--gold));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(600px 400px at 15% 10%,rgba(212,175,55,.16),transparent),radial-gradient(500px 500px at 90% 80%,rgba(212,175,55,.12),transparent);animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{to{transform:scale(1.15) translate(10px,-10px)}}
+.p{position:fixed;bottom:-10px;width:5px;height:5px;border-radius:50%;background:var(--gold);opacity:0;z-index:-1;animation:rise linear infinite}
+@keyframes rise{10%{opacity:.7}to{transform:translateY(-105vh);opacity:0}}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;justify-content:space-between;align-items:center;padding:12px 5%;background:rgba(10,10,10,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.logo{font-size:28px}
+nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-size:14px;transition:color .2s}
+nav a:hover{color:var(--gold2)}
+section{padding:70px 5%;max-width:1100px;margin:auto}
+.hero{text-align:center;padding-top:90px}
+.hero h1{font-size:clamp(56px,13vw,130px);line-height:1}
+.hero p{color:var(--muted);max-width:560px;margin:14px auto 28px}
+.tags{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:28px}
+.tags span{border:1px solid var(--gold);color:var(--gold2);padding:6px 14px;border-radius:99px;font-size:13px;animation:pop .6s both}
+@keyframes pop{from{opacity:0;transform:scale(.6)}}
+.btn{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#111;border:0;padding:12px 26px;border-radius:10px;font-weight:600;cursor:pointer;font-size:15px;text-decoration:none;display:inline-block;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(212,175,55,.35)}
+.btn.o{background:none;border:1px solid var(--gold);color:var(--gold2)}
+h2{font-size:42px;margin-bottom:6px}
+.sub{color:var(--muted);margin:0 0 26px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;transition:border-color .3s,transform .3s}
+.card:hover{border-color:var(--gold)}
+.card h3{font-size:24px;color:var(--gold2);margin-bottom:12px}
+label{display:block;font-size:12px;color:var(--muted);margin:10px 0 4px}
+input,select{width:100%;background:#0d0d0d;border:1px solid var(--line);color:var(--text);padding:10px;border-radius:8px;font:inherit}
+input:focus,select:focus{outline:none;border-color:var(--gold)}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:8px}
+.stat{background:#0d0d0d;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+.stat b{display:block;font-family:"Bebas Neue",Impact,sans-serif;font-size:34px;color:var(--gold2);font-weight:400}
+.stat small{color:var(--muted)}
+.ringwrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.ring{transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:10}
+#rf{stroke:var(--gold);stroke-linecap:round;transition:stroke-dashoffset 1s ease;filter:drop-shadow(0 0 6px rgba(212,175,55,.6))}
+.chart{display:flex;align-items:flex-end;gap:8px;height:120px;margin-top:10px}
+.bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:11px;color:var(--muted)}
+.bar i{display:block;width:100%;background:linear-gradient(var(--gold2),var(--gold));border-radius:6px 6px 0 0;min-height:3px;transition:height .8s}
+.log{list-style:none;margin:10px 0 0;padding:0;max-height:260px;overflow:auto}
+.log li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;animation:pop .4s both}
+.log li small{color:var(--muted);display:block}
+.x{background:none;border:0;color:var(--muted);cursor:pointer;font-size:18px}.x:hover{color:#e66}
+.quote{text-align:center;min-height:170px;display:flex;flex-direction:column;justify-content:center}
+.quote q{font-family:"Bebas Neue",Impact,sans-serif;font-size:clamp(26px,5vw,42px);letter-spacing:1.5px;color:var(--gold2);quotes:"“" "”";transition:opacity .4s,transform .4s}
+.quote.out q{opacity:0;transform:translateY(10px)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0;justify-content:center}
+.chip{background:none;border:1px solid var(--line);color:var(--muted);padding:6px 14px;border-radius:99px;cursor:pointer;font-size:13px}
+.chip.on,.chip:hover{border-color:var(--gold);color:var(--gold2)}
+.saved{display:flex;flex-direction:column;gap:6px;margin-top:14px;font-size:14px;color:var(--muted)}
+.chat{display:flex;flex-direction:column;height:480px}
+.msgs{flex:1;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:4px}
+.m{max-width:82%;padding:10px 14px;border-radius:14px;font-size:14px;white-space:pre-wrap;animation:pop .35s both}
+.m.b{background:#1d1808;border:1px solid var(--line);align-self:flex-start}
+.m.u{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#111;align-self:flex-end}
+.dots span{display:inline-block;width:6px;height:6px;margin:0 2px;background:var(--gold);border-radius:50%;animation:bn 1s infinite}
+.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
+@keyframes bn{50%{transform:translateY(-5px)}}
+.send{display:flex;gap:8px;margin-top:10px}
+.qs{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:30px 5%;border-top:1px solid var(--line)}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}.rv.in{opacity:1;transform:none}
+@media(max-width:600px){nav a:not(.keep){display:none}.chat{height:440px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<nav><div class="logo gold">MEGA FITS</div><div><a href="#track">Tracker</a><a href="#quotes">Motivation</a><a href="#coach" class="keep">AI Coach</a></div></nav>
+
+<section class="hero">
+<h1 class="gold">MEGA FITS</h1>
+<p>Your golden standard for fitness. Track every session, fuel your mindset, and train smarter with your personal coach.</p>
+<div class="tags"><span>🏃 Running</span><span style="animation-delay:.1s">🏋️ Strength</span><span style="animation-delay:.2s">💪 Gym</span><span style="animation-delay:.3s">🏊 Swimming</span><span style="animation-delay:.4s">🚴 Cycling</span><span style="animation-delay:.5s">🧘 Yoga</span></div>
+<a class="btn" href="#track">Start Tracking</a> <a class="btn o" href="#coach">Ask the Coach</a>
+</section>
+
+<section id="track" class="rv">
+<h2 class="gold">Daily Activity Tracker</h2>
+<p class="sub">Set up your profile once. Everything is saved on your device.</p>
+<div class="grid">
+<div class="card">
+<h3>Your Profile</h3>
+<label>Name</label><input id="pn" placeholder="Champion">
+<div class="row"><div><label>Weight (kg)</label><input id="pw" type="number" min="25" max="250"></div><div><label>Daily goal (min)</label><input id="pt" type="number" min="5" max="300"></div></div>
+<label>Main goal</label>
+<select id="pg"><option value="general">Stay fit &amp; healthy</option><option value="fatloss">Lose fat</option><option value="muscle">Build muscle</option><option value="endurance">Boost endurance</option></select>
+<p style="margin:16px 0 0"><button class="btn" id="ps">Save profile</button></p>
+</div>
+<div class="card">
+<h3>Log a Workout</h3>
+<form id="lf" onsubmit="return false">
+<label>Activity</label>
+<select id="la"><option value="Running">🏃 Running</option><option value="Strength">🏋️ Strength training</option><option value="Gym">💪 Gym session</option><option value="Swimming">🏊 Swimming</option><option value="Cycling">🚴 Cycling</option><option value="HIIT">🔥 HIIT</option><option value="Yoga">🧘 Yoga</option><option value="Walking">🚶 Walking</option></select>
+<div class="row"><div><label>Duration (min)</label><input id="lm" type="number" min="1" max="600" placeholder="30"></div><div><label>Distance (km, optional)</label><input id="ld" type="number" step="0.1" min="0" placeholder="5"></div></div>
+<label>Date</label><input id="lt" type="date">
+<p style="margin:16px 0 0"><button class="btn" id="lb">Add workout</button></p>
+</form>
+</div>
+<div class="card">
+<h3>Today</h3>
+<div class="ringwrap">
+<svg class="ring" width="130" height="130" viewBox="0 0 130 130"><circle cx="65" cy="65" r="54" stroke="#2a2412"/><circle id="rf" cx="65" cy="65" r="54" stroke-dasharray="339.3" stroke-dashoffset="339.3"/></svg>
+<div><div style="font-family:'Bebas Neue',Impact,sans-serif;font-size:40px" class="gold" id="rp">0%</div><small style="color:var(--muted)">of daily goal</small></div>
+</div>
+<div class="stats">
+<div class="stat"><b id="sm">0</b><small>minutes</small></div>
+<div class="stat"><b id="sk">0</b><small>kcal burned</small></div>
+<div class="stat"><b id="sw">0</b><small>workouts</small></div>
+<div class="stat"><b id="ss">0</b><small>day streak 🔥</small></div>
+</div>
+</div>
+<div class="card">
+<h3>Last 7 Days (minutes)</h3>
+<div class="chart" id="ch"></div>
+</div>
+<div class="card" style="grid-column:1/-1">
+<h3>Workout History</h3>
+<ul class="log" id="hl"></ul>
+</div>
+</div>
+</section>
+
+<section id="quotes" class="rv">
+<h2 class="gold">Your Motivation</h2>
+<p class="sub">Quotes picked for your goal. Save the ones that hit hardest.</p>
+<div class="card quote" id="qc"><q id="qt"></q><p id="qa" style="color:var(--muted);margin:10px 0 0"></p></div>
+<div class="chips" id="qf"></div>
+<p style="text-align:center"><button class="btn" id="qn">New quote ⚡</button> <button class="btn o" id="qs">⭐ Save this quote</button></p>
+<div class="saved" id="sv"></div>
+</section>
+
+<section id="coach" class="rv">
+<h2 class="gold">MEGA Coach</h2>
+<p class="sub">Your personal fitness chatbot. It knows your goal and your logged workouts.</p>
+<div class="card chat">
+<div class="msgs" id="ms"></div>
+<div class="qs" id="qk"></div>
+<div class="send"><input id="ci" placeholder="Ask about workouts, running, swimming, food, recovery…" autocomplete="off"><button class="btn" id="cb">Send</button></div>
+</div>
+</section>
+
+<footer>© MEGA FITS · General fitness guidance only, not medical advice. Talk to a doctor before starting a new programme.</footer>
+
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function dk(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+var MET={Running:9.8,Strength:5,Gym:6,Swimming:7,Cycling:7.5,HIIT:8,Yoga:3,Walking:3.5};
+var ICON={Running:"🏃",Strength:"🏋️",Gym:"💪",Swimming:"🏊",Cycling:"🚴",HIIT:"🔥",Yoga:"🧘",Walking:"🚶"};
+var profile=load("mf_profile",{name:"",weight:70,goal:"general",target:45});
+var logs=load("mf_logs",[]);
+var savedQ=load("mf_saved",[]);
+var today=dk(new Date());
+$("#lt").value=today;
+$("#pn").value=profile.name;$("#pw").value=profile.weight;$("#pt").value=profile.target;$("#pg").value=profile.goal;
+
+/* particles */
+for(var i=0;i<18;i++){var p=document.createElement("span");p.className="p";p.style.left=Math.random()*100+"%";p.style.animationDuration=(8+Math.random()*10)+"s";p.style.animationDelay=(Math.random()*10)+"s";document.body.appendChild(p)}
+/* reveal */
+if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.08});document.querySelectorAll(".rv").forEach(function(el){io.observe(el)})}else{document.querySelectorAll(".rv").forEach(function(el){el.classList.add("in")})}
+
+function nm(){return profile.name||"champion"}
+function kcal(t,m){return Math.round(MET[t]*3.5*profile.weight/200*m)}
+function stats(date){var l=logs.filter(function(x){return x.date===date});return{min:l.reduce(function(a,b){return a+b.min},0),kc:l.reduce(function(a,b){return a+b.kcal},0),n:l.length}}
+function streak(){var d=new Date(),c=0;if(!stats(dk(d)).n)d.setDate(d.getDate()-1);while(stats(dk(d)).n){c++;d.setDate(d.getDate()-1)}return c}
+
+function render(){
+ var t=stats(today),pct=Math.min(100,Math.round(t.min/profile.target*100));
+ $("#sm").textContent=t.min;$("#sk").textContent=t.kc;$("#sw").textContent=t.n;$("#ss").textContent=streak();
+ $("#rp").textContent=pct+"%";$("#rf").style.strokeDashoffset=339.3*(1-pct/100);
+ var ch=$("#ch");ch.innerHTML="";var days=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],vals=[],d;
+ for(var i=6;i>=0;i--){d=new Date();d.setDate(d.getDate()-i);vals.push({l:days[d.getDay()],v:stats(dk(d)).min})}
+ var mx=Math.max.apply(null,vals.map(function(x){return x.v}).concat([1]));
+ vals.forEach(function(x){var b=document.createElement("div");b.className="bar";b.innerHTML="<span>"+x.v+"</span><i style='height:0'></i><span>"+x.l+"</span>";ch.appendChild(b);var bi=b.querySelector("i");setTimeout(function(){bi.style.height=Math.max(3,x.v/mx*80)+"px"},50)});
+ var ul=$("#hl");ul.innerHTML="";
+ var rec=logs.slice().sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:b.id-a.id}).slice(0,12);
+ if(!rec.length){ul.innerHTML="<li style='color:var(--muted)'>No workouts yet. Log your first one above! 💥</li>"}
+ rec.forEach(function(x){var li=document.createElement("li");li.innerHTML="<span>"+ICON[x.type]+" <b>"+x.type+"</b> · "+x.min+" min"+(x.dist?" · "+x.dist+" km":"")+"<small>"+x.date+" · "+x.kcal+" kcal</small></span><button class='x' title='Delete' data-id='"+x.id+"'>✕</button>";ul.appendChild(li)});
+}
+$("#hl").addEventListener("click",function(e){var id=e.target.getAttribute&&e.target.getAttribute("data-id");if(id){logs=logs.filter(function(x){return String(x.id)!==id});save("mf_logs",logs);render()}});
+$("#ps").onclick=function(){profile={name:$("#pn").value.trim(),weight:Math.max(25,+$("#pw").value||70),goal:$("#pg").value,target:Math.max(5,+$("#pt").value||45)};save("mf_profile",profile);render();pickQuote(true);botSay("Profile saved, "+nm()+"! I’ll tailor my advice for your goal: "+goalName()+". 🔥")};
+$("#lb").onclick=function(){var m=+$("#lm").value;if(!m||m<1){$("#lm").focus();return}
+ var t=$("#la").value;logs.push({id:Date.now(),date:$("#lt").value||today,type:t,min:m,dist:+$("#ld").value||0,kcal:kcal(t,m)});save("mf_logs",logs);$("#lm").value="";$("#ld").value="";render();botSay("Nice work logging "+m+" min of "+t.toLowerCase()+", "+nm()+"! 💪")};
+
+/* quotes */
+var Q={general:[["The only bad workout is the one that didn’t happen.","Unknown"],["Discipline is choosing what you want most over what you want now.","Unknown"],["Strength does not come from winning. It comes from your struggles.","Arnold Schwarzenegger"],["Success is the sum of small efforts repeated day in and day out.","Robert Collier"],["Your body can stand almost anything. It’s your mind you have to convince.","Unknown"],["Don’t count the days. Make the days count.","Muhammad Ali"]],
+fatloss:[["Sweat is fat crying. Keep going.","Unknown"],["You don’t have to be extreme, just consistent.","Unknown"],["A one-hour workout is 4% of your day. No excuses.","Unknown"],["Fall in love with taking care of your body.","Unknown"],["Progress, not perfection.","Unknown"]],
+muscle:[["The last three or four reps are what make the muscle grow.","Arnold Schwarzenegger"],["Lift heavy. Eat well. Sleep deep. Repeat.","Unknown"],["Iron never lies to you.","Henry Rollins"],["Strong is built one rep at a time.","Unknown"],["Everybody wants to be a bodybuilder, but nobody wants to lift heavy weights.","Ronnie Coleman"]],
+endurance:[["Run when you can, walk if you have to, crawl if you must. Just never give up.","Dean Karnazes"],["The miracle isn’t that I finished. It’s that I had the courage to start.","John Bingham"],["Pain is temporary. Quitting lasts forever.","Unknown"],["Swim, run, ride. Find your rhythm and own it.","Unknown"],["It never gets easier. You just get faster.","Greg LeMond"]]};
+var cat="mine",cur=null;
+function goalKey(){return profile.goal}
+function goalName(){return{general:"stay fit & healthy",fatloss:"lose fat",muscle:"build muscle",endurance:"boost endurance"}[profile.goal]}
+var CH=[["mine","For my goal"],["general","General"],["fatloss","Fat loss"],["muscle","Muscle"],["endurance","Endurance"]];
+CH.forEach(function(c){var b=document.createElement("button");b.className="chip"+(c[0]===cat?" on":"");b.textContent=c[1];b.onclick=function(){cat=c[0];document.querySelectorAll("#qf .chip").forEach(function(x){x.classList.remove("on")});b.classList.add("on");pickQuote()};$("#qf").appendChild(b)});
+function pickQuote(quiet){var k=cat==="mine"?goalKey():cat,pool=Q[k].concat(k==="general"?[]:Q.general.slice(0,2));var q;do{q=pool[Math.floor(Math.random()*pool.length)]}while(cur&&q===cur&&pool.length>1);cur=q;
+ var box=$("#qc");box.classList.add("out");setTimeout(function(){$("#qt").textContent=q[0];$("#qa").textContent="— "+q[1]+(profile.name?" · for "+profile.name:"");box.classList.remove("out")},quiet?0:350)}
+$("#qn").onclick=function(){pickQuote()};
+$("#qs").onclick=function(){if(cur&&!savedQ.some(function(s){return s[0]===cur[0]})){savedQ.push(cur);save("mf_saved",savedQ);renderSaved()}};
+function renderSaved(){var s=$("#sv");s.innerHTML=savedQ.length?"<b style='color:var(--gold2)'>⭐ Saved quotes</b>":"";savedQ.forEach(function(q,i){var d=document.createElement("div");d.textContent="“"+q[0]+"” — "+q[1]+"  ";var x=document.createElement("button");x.className="x";x.textContent="✕";x.onclick=function(){savedQ.splice(i,1);save("mf_saved",savedQ);renderSaved()};d.appendChild(x);s.appendChild(d)})}
+
+/* chatbot */
+var ms=$("#ms");
+function add(txt,cls){var d=document.createElement("div");d.className="m "+cls;d.textContent=txt;ms.appendChild(d);ms.scrollTop=ms.scrollHeight;return d}
+function botSay(t){add(t,"b")}
+function weekStats(){var m=0,k=0,n=0;for(var i=0;i<7;i++){var d=new Date();d.setDate(d.getDate()-i);var s=stats(dk(d));m+=s.min;k+=s.kc;n+=s.n}return{m:m,k:k,n:n}}
+var PLAN={general:"Balanced week:\nMon – Strength (full body, 40 min)\nTue – Run or brisk walk (30 min)\nWed – Yoga or mobility (30 min)\nThu – Strength (40 min)\nFri – Swim or cycle (30–40 min)\nSat – Fun activity or long walk\nSun – Rest",
+fatloss:"Fat-loss week:\nMon – Strength (full body)\nTue – Intervals: 1 min hard / 2 min easy × 8\nWed – Easy walk or swim (40 min)\nThu – Strength (full body)\nFri – HIIT (20 min) + core\nSat – Long easy cardio (45–60 min)\nSun – Rest\nFat loss is mostly decided in the kitchen, so keep a modest calorie deficit and high protein.",
+muscle:"Muscle-building split:\nMon – Push (chest, shoulders, triceps)\nTue – Pull (back, biceps)\nWed – Legs & core\nThu – Rest or light cardio\nFri – Upper body\nSat – Lower body\nSun – Rest\nAim for 8–12 reps near failure, add weight or reps weekly, eat enough protein and sleep 7–9 hours.",
+endurance:"Endurance week:\nMon – Easy run (30–40 min)\nTue – Strength for runners (squats, lunges, core)\nWed – Swim or cycle (40 min easy)\nThu – Tempo run (20 min comfortably hard)\nFri – Rest\nSat – Long slow run or ride\nSun – Recovery walk or yoga\nIncrease weekly volume by no more than about 10%."};
+function reply(t){var s=t.toLowerCase();
+ function has(){for(var i=0;i<arguments.length;i++)if(s.indexOf(arguments[i])>-1)return true;return false}
+ if(has("hello","hi ","hey","hii")||s==="hi")return"Hey "+nm()+"! 👑 I’m your MEGA Coach. Ask me for a workout plan, running or swimming tips, food advice, recovery help, or your progress.";
+ if(has("progress","today","summary","week","how am i","stats")){var w=weekStats(),t0=stats(today);return"Today: "+t0.min+" min, "+t0.kc+" kcal across "+t0.n+" workout(s) ("+Math.min(100,Math.round(t0.min/profile.target*100))+"% of your "+profile.target+" min goal).\nLast 7 days: "+w.n+" workouts, "+w.m+" min, "+w.k+" kcal. Streak: "+streak()+" day(s).\n"+(w.n<3?"Try to fit in a couple more sessions this week. Even 20 minutes counts! 💪":"That’s solid consistency. Keep stacking those days! 🔥")}
+ if(has("plan","routine","schedule","program"))return PLAN[profile.goal];
+ if(has("run","jog","5k","10k","marathon"))return"Running tips:\n• Build slowly: add no more than ~10% weekly volume.\n• Do most runs at an easy, chatty pace; make 1 run a week faster.\n• Warm up 5 min, and strengthen glutes, calves and core twice a week.\n• Good shoes and rest days prevent most injuries.";
+ if(has("swim","pool"))return"Swimming tips:\n• Exhale steadily underwater and keep your head neutral.\n• Kick from the hips, not the knees.\n• Try 4 × 50 m with 20 s rest, then build up.\n• Swimming is low-impact, so it’s great for recovery days too.";
+ if(has("strength","muscle","gym","lift","weights","bulk"))return"Strength tips:\n• Base your week on squat, hinge (deadlift), push, pull and carry patterns.\n• Use 3–4 sets of 6–12 reps, leaving 1–2 reps in reserve.\n• Add small weight or reps each week (progressive overload).\n• Protein around 1.6–2.2 g per kg bodyweight supports growth, plus sleep!";
+ if(has("fat","lose weight","weight loss","slim","cut"))return"For fat loss: a modest calorie deficit (not crash dieting), 2–4 strength sessions a week to keep muscle, daily walking, high protein, and 7+ hours of sleep. Aim for slow, steady change of roughly 0.25–0.75 kg per week. Log your workouts here so you can see the trend!";
+ if(has("diet","eat","food","protein","nutrition","meal","calorie"))return"Fuel basics:\n• Build each meal around protein (eggs, dairy, lentils, chicken, fish, tofu).\n• Add colourful veg and smart carbs (oats, rice, fruit) around workouts.\n• Drink water through the day.\n• Your logged burn today is "+stats(today).kc+" kcal. Eat to support your goal: "+goalName()+".";
+ if(has("rest","sleep","recover","sore","tired"))return"Recovery matters as much as training: sleep 7–9 hours, take 1–2 rest days a week, eat enough protein, stretch or do easy walks when sore, and back off if you feel pain (not just muscle fatigue).";
+ if(has("motivat","quote","inspire","lazy","can’t","cant","give up"))return"“"+Q[goalKey()][Math.floor(Math.random()*Q[goalKey()].length)][0]+"”\nStart with just 10 minutes, "+nm()+". Momentum does the rest. 🔥";
+ if(has("warm","stretch"))return"Warm up with 5 minutes of light cardio, then leg swings, arm circles, hip openers and a few bodyweight squats. Save long static stretches for after your workout.";
+ if(has("thank"))return"Anytime, "+nm()+"! Go make it golden. 👑";
+ return"I can help with workout plans, running, swimming, strength, food, recovery and your progress. Try one of the quick buttons below! 💛"}
+function ask(t){t=t.trim();if(!t)return;add(t,"u");var ty=add("","b");ty.innerHTML="<span class='dots'><span></span><span></span><span></span></span>";setTimeout(function(){ty.remove();botSay(reply(t))},600)}
+$("#cb").onclick=function(){var i=$("#ci");ask(i.value);i.value=""};
+$("#ci").addEventListener("keydown",function(e){if(e.key==="Enter"){$("#cb").click()}});
+["My plan","My progress","Running tips","Swimming tips","Food advice","Recovery","Motivate me"].forEach(function(q){var b=document.createElement("button");b.className="chip";b.textContent=q;b.onclick=function(){ask(q)};$("#qk").appendChild(b)});
+
+render();pickQuote(true);renderSaved();
+botSay("Welcome to MEGA FITS"+(profile.name?", "+profile.name:"")+"! 👑 I’m your personal fitness coach. Set up your profile, log a workout, and ask me anything.");
+})();
+</script>
+</body>
+</html>
